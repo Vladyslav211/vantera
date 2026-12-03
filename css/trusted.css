@@ -1,0 +1,199 @@
+/* ========================================
+   TRUSTED TECHNOLOGIES
+======================================== */
+
+.trusted {
+    position: relative;
+    z-index: 2;
+
+    padding: 0 0 36px;
+}
+
+
+/* Glass panel */
+
+.trusted-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+
+    padding: 22px 20px;
+
+    border: 1px solid rgba(147, 197, 253, 0.38);
+    border-radius: 22px;
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(96, 165, 250, 0.16),
+            rgba(15, 35, 62, 0.78) 45%,
+            rgba(30, 64, 115, 0.2)
+        );
+
+    box-shadow:
+        0 0 24px rgba(37, 99, 235, 0.12),
+        inset 0 1px 0 rgba(255, 255, 255, 0.16),
+        inset 0 -1px 0 rgba(255, 255, 255, 0.04);
+
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+}
+
+
+/* Label */
+
+.trusted-label {
+    margin: 0;
+
+    color: #cbd5e1;
+
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+}
+
+
+/* Platforms */
+
+.trusted-list {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 18px 24px;
+
+    width: 100%;
+}
+
+
+/* Platform name */
+
+.trusted-item {
+    color: #dbeafe;
+
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+
+    opacity: 0.82;
+
+    transition:
+        color 0.25s ease,
+        opacity 0.25s ease,
+        text-shadow 0.25s ease;
+}
+
+
+/* ========================================
+   TABLET
+======================================== */
+
+@media (min-width: 600px) {
+
+    .trusted {
+        padding-bottom: 48px;
+    }
+
+    .trusted-container {
+        flex-direction: row;
+        justify-content: space-between;
+        gap: 28px;
+
+        padding: 22px 28px;
+        border-radius: 24px;
+    }
+
+    .trusted-label {
+        flex-shrink: 0;
+        font-size: 15px;
+    }
+
+    .trusted-list {
+        justify-content: flex-end;
+        gap: 18px 26px;
+    }
+
+    .trusted-item {
+        font-size: 16px;
+    }
+
+}
+
+
+/* ========================================
+   DESKTOP
+======================================== */
+
+@media (min-width: 900px) {
+
+    .trusted {
+        padding-bottom: 56px;
+    }
+
+    .trusted-container {
+        padding: 24px 30px;
+    }
+
+    .trusted-list {
+        justify-content: space-between;
+        flex-wrap: nowrap;
+        gap: 24px;
+    }
+
+    .trusted-item {
+        font-size: 18px;
+    }
+
+}
+
+
+/* ========================================
+   LARGE DESKTOP
+======================================== */
+
+@media (min-width: 1200px) {
+
+    .trusted-container {
+        padding: 25px 32px;
+    }
+
+    .trusted-label {
+        font-size: 17px;
+    }
+
+    .trusted-item {
+        font-size: 20px;
+    }
+
+}
+
+
+/* ========================================
+   HOVER
+======================================== */
+
+@media (hover: hover) {
+
+    .trusted-item:hover {
+        color: #ffffff;
+        opacity: 1;
+
+        text-shadow:
+            0 0 12px rgba(96, 165, 250, 0.55);
+    }
+
+}
+
+
+/* ========================================
+   REDUCED MOTION
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .trusted-item {
+        transition: none;
+    }
+
+}

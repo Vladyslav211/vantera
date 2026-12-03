@@ -1,0 +1,335 @@
+
+/* ========================================
+   PROCESS SECTION
+======================================== */
+
+.process.section {
+    position: relative;
+    padding: 64px 0;
+    overflow: hidden;
+
+    border-bottom: 1px solid rgba(148, 163, 184, 0.12);
+}
+
+
+/* ========================================
+   SECTION HEADING
+======================================== */
+
+.process .section-heading {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+
+    margin-bottom: 36px;
+}
+
+.process .section-heading-content {
+    max-width: 560px;
+}
+
+.process .section-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+
+    margin-bottom: 16px;
+
+    color: #38bdf8;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+.process .section-eyebrow::before {
+    content: "";
+
+    width: 20px;
+    height: 1px;
+
+    background: #38bdf8;
+    box-shadow: 0 0 8px rgba(56, 189, 248, 0.5);
+}
+
+.process .section-title {
+    margin: 0 0 18px;
+
+    color: #f1f5f9;
+    font-size: clamp(32px, 8vw, 46px);
+    font-weight: 600;
+    line-height: 1.08;
+    letter-spacing: -0.045em;
+}
+
+.process .section-title span {
+    display: block;
+    color: #93c5fd;
+}
+
+.process .section-description {
+    max-width: 440px;
+    margin: 0;
+
+    color: #94a3b8;
+    font-size: 15px;
+    line-height: 1.65;
+}
+
+
+/* ========================================
+   PROCESS GRID
+======================================== */
+
+.process-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+}
+
+
+/* ========================================
+   PROCESS STEP
+======================================== */
+
+.process-step {
+    position: relative;
+    isolation: isolate;
+
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+
+    min-width: 0;
+    min-height: 220px;
+
+    padding: 24px 22px;
+
+    border: 1px solid rgba(147, 197, 253, 0.22);
+    border-radius: 20px;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(24, 47, 76, 0.78),
+            rgba(8, 22, 40, 0.94)
+        );
+
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.07),
+        0 14px 30px rgba(0, 0, 0, 0.12);
+
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+
+    transition:
+        transform 0.3s ease,
+        border-color 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+
+/* Step number */
+
+.process-number {
+    position: absolute;
+    top: 20px;
+    right: 22px;
+
+    color: rgba(147, 197, 253, 0.48);
+
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    font-variant-numeric: tabular-nums;
+}
+
+
+/* Step icon */
+
+.process-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 46px;
+    height: 46px;
+
+    margin-bottom: 26px;
+
+    border: 1px solid rgba(96, 165, 250, 0.32);
+    border-radius: 14px;
+
+    background: rgba(37, 99, 235, 0.14);
+    color: #93c5fd;
+
+    font-size: 22px;
+    font-weight: 500;
+
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.08),
+        0 0 18px rgba(37, 99, 235, 0.08);
+}
+
+
+/* Step title */
+
+.process-step h3 {
+    margin: 0 0 12px;
+
+    color: #f1f5f9;
+
+    font-size: 19px;
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: -0.025em;
+}
+
+
+/* Step description */
+
+.process-step p {
+    max-width: 280px;
+    margin: 0;
+
+    color: #9fb0c7;
+
+    font-size: 13px;
+    line-height: 1.65;
+}
+
+
+/* ========================================
+   TABLET
+======================================== */
+
+@media (min-width: 600px) {
+
+    .process.section {
+        padding: 76px 0;
+    }
+
+    .process .section-heading {
+        margin-bottom: 40px;
+    }
+
+    .process .section-title {
+        font-size: clamp(38px, 5vw, 52px);
+    }
+
+    .process-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+    }
+
+    .process-step {
+        min-height: 240px;
+        padding: 26px 24px;
+    }
+
+}
+
+
+/* ========================================
+   DESKTOP
+======================================== */
+
+@media (min-width: 900px) {
+
+    .process.section {
+        padding: 88px 0;
+    }
+
+    .process-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 18px;
+    }
+
+    .process-step {
+        min-height: 260px;
+        padding: 28px 24px;
+    }
+
+    .process-step h3 {
+        font-size: 20px;
+    }
+
+    .process-step p {
+        font-size: 13px;
+    }
+
+}
+
+
+/* ========================================
+   WIDE DESKTOP
+======================================== */
+
+@media (min-width: 1200px) {
+
+    .process.section {
+        padding: 84px 0 92px;
+    }
+
+    .process .section-heading {
+        margin-bottom: 48px;
+    }
+
+    .process-grid {
+        gap: 20px;
+    }
+
+    .process-step {
+        min-height: 270px;
+        padding: 30px 26px;
+    }
+
+    .process-icon {
+        width: 50px;
+        height: 50px;
+        margin-bottom: 30px;
+    }
+
+}
+
+
+/* ========================================
+   HOVER
+======================================== */
+
+@media (hover: hover) {
+
+    .process-step:hover {
+        transform: translateY(-5px);
+
+        border-color: rgba(96, 165, 250, 0.6);
+
+        box-shadow:
+            0 18px 38px rgba(0, 0, 0, 0.24),
+            0 0 26px rgba(37, 99, 235, 0.12),
+            inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    }
+
+    .process-step:hover .process-icon {
+        border-color: rgba(147, 197, 253, 0.65);
+
+        background: rgba(37, 99, 235, 0.24);
+
+        box-shadow:
+            0 0 20px rgba(37, 99, 235, 0.16);
+    }
+
+}
+
+
+/* ========================================
+   REDUCED MOTION
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .process-step {
+        transition: none;
+    }
+
+}

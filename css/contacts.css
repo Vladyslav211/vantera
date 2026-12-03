@@ -1,0 +1,256 @@
+
+/* =========================
+   CONTACTS
+========================= */
+
+.contacts {
+    position: relative;
+    padding-block: 72px;
+}
+
+/* Main panel */
+
+.contacts-panel {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 40px;
+
+    padding: 28px 20px;
+
+    background:
+        radial-gradient(
+            ellipse at 0% 0%,
+            rgba(37, 99, 235, 0.12),
+            transparent 48%
+        ),
+        rgba(12, 27, 46, 0.78);
+
+    border: 1px solid rgba(148, 163, 184, 0.16);
+    border-radius: 24px;
+}
+
+/* Content */
+
+.contacts-content {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.contacts-content .section-eyebrow {
+    margin-bottom: 16px;
+}
+
+.contacts-content .section-title {
+    margin-bottom: 20px;
+}
+
+.contacts-content .section-description {
+    max-width: 460px;
+}
+
+/* Email */
+
+.contacts-links {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+
+    margin-top: 32px;
+}
+
+.contacts-email {
+    color: #bfdbfe;
+    font-size: 16px;
+    font-weight: 500;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+
+    transition: color 0.2s ease;
+}
+
+.contacts-email:hover {
+    color: #ffffff;
+}
+
+.contacts-note {
+    color: #64748b;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+/* Form */
+
+.contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+
+    min-width: 0;
+}
+
+/* Form fields */
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.form-group label {
+    color: #cbd5e1;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    min-width: 0;
+
+    padding: 14px 15px;
+
+    color: #f1f5f9;
+    font-family: inherit;
+    font-size: 14px;
+    line-height: 1.5;
+
+    background: rgba(5, 15, 29, 0.62);
+    border: 1px solid rgba(148, 163, 184, 0.18);
+    border-radius: 12px;
+
+    outline: none;
+
+    transition:
+        border-color 0.2s ease,
+        background-color 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+    color: #64748b;
+}
+
+.form-group select {
+    color: #cbd5e1;
+    cursor: pointer;
+}
+
+.form-group select option {
+    color: #e2e8f0;
+    background: #0b1728;
+}
+
+.form-group textarea {
+    min-height: 140px;
+    resize: vertical;
+}
+
+/* Focus */
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    border-color: rgba(96, 165, 250, 0.72);
+    background: rgba(5, 15, 29, 0.82);
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+/* Submit */
+
+.contact-submit {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+
+    width: 100%;
+    margin-top: 4px;
+}
+
+/* Privacy note */
+
+.form-note {
+    color: #64748b;
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+/* Tablet */
+
+@media (min-width: 600px) {
+    .contacts {
+        padding-block: 88px;
+    }
+
+    .contacts-panel {
+        gap: 48px;
+        padding: 40px 32px;
+        border-radius: 28px;
+    }
+
+    .contacts-email {
+        font-size: 18px;
+    }
+
+    .contact-form {
+        gap: 22px;
+    }
+}
+
+/* Desktop */
+
+@media (min-width: 900px) {
+    .contacts {
+        padding-block: 112px;
+    }
+
+    .contacts-panel {
+        grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+        align-items: start;
+        gap: 64px;
+
+        padding: 56px 48px;
+    }
+
+    .contacts-content {
+        position: sticky;
+        top: 120px;
+    }
+
+    .contacts-content .section-title {
+        font-size: clamp(32px, 3.2vw, 48px);
+    }
+
+    .contacts-links {
+        margin-top: 40px;
+    }
+
+    .contact-submit {
+        width: auto;
+        align-self: flex-start;
+    }
+}
+
+/* Large desktop */
+
+@media (min-width: 1200px) {
+    .contacts-panel {
+        gap: 96px;
+        padding: 72px 64px;
+    }
+}
+
+/* Reduced motion */
+
+@media (prefers-reduced-motion: reduce) {
+    .contacts-email,
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+        transition: none;
+    }
+}

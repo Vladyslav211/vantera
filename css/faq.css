@@ -1,0 +1,190 @@
+
+/* =========================
+   FAQ
+========================= */
+
+.faq {
+    position: relative;
+    padding-block: 72px;
+}
+
+.faq-layout {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 40px;
+}
+
+/* Heading */
+
+.faq-heading {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.faq-heading .section-eyebrow {
+    margin-bottom: 16px;
+}
+
+.faq-heading .section-title {
+    margin-bottom: 20px;
+}
+
+.faq-heading .section-description {
+    max-width: 420px;
+}
+
+/* FAQ list */
+
+.faq-list {
+    display: flex;
+    flex-direction: column;
+
+    border-top: 1px solid rgba(148, 163, 184, 0.16);
+}
+
+.faq-item {
+    border-bottom: 1px solid rgba(148, 163, 184, 0.16);
+}
+
+/* Question */
+
+.faq-item summary {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+
+    padding-block: 22px;
+
+    color: #e2e8f0;
+    font-size: 15px;
+    font-weight: 500;
+    line-height: 1.5;
+
+    cursor: pointer;
+    list-style: none;
+}
+
+.faq-item summary::-webkit-details-marker {
+    display: none;
+}
+
+/* Toggle icon */
+
+.faq-toggle {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-shrink: 0;
+
+    width: 28px;
+    height: 28px;
+
+    color: #93c5fd;
+    font-size: 20px;
+    font-weight: 400;
+    line-height: 1;
+
+    background: rgba(37, 99, 235, 0.1);
+    border: 1px solid rgba(96, 165, 250, 0.18);
+    border-radius: 50%;
+
+    transition:
+        transform 0.25s ease,
+        background-color 0.25s ease;
+}
+
+/* Open state */
+
+.faq-item[open] summary {
+    color: #f8fafc;
+}
+
+.faq-item[open] .faq-toggle {
+    transform: rotate(45deg);
+    background: rgba(37, 99, 235, 0.2);
+}
+
+/* Answer */
+
+.faq-item p {
+    max-width: 620px;
+    padding: 0 40px 24px 0;
+
+    color: #94a3b8;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+/* Hover and focus */
+
+.faq-item summary:hover {
+    color: #ffffff;
+}
+
+.faq-item summary:focus-visible {
+    outline: 2px solid #60a5fa;
+    outline-offset: 4px;
+    border-radius: 4px;
+}
+
+/* Tablet */
+
+@media (min-width: 600px) {
+    .faq {
+        padding-block: 88px;
+    }
+
+    .faq-layout {
+        gap: 48px;
+    }
+
+    .faq-item summary {
+        padding-block: 26px;
+        font-size: 16px;
+    }
+
+    .faq-item p {
+        font-size: 15px;
+    }
+}
+
+/* Desktop */
+
+@media (min-width: 900px) {
+    .faq {
+        padding-block: 112px;
+    }
+
+    .faq-layout {
+        grid-template-columns: minmax(0, 0.75fr) minmax(0, 1.25fr);
+        align-items: start;
+        gap: 100px;
+    }
+
+    .faq-heading {
+        position: sticky;
+        top: 120px;
+    }
+
+    .faq-item summary {
+        padding-block: 28px;
+    }
+}
+
+/* Large desktop */
+
+@media (min-width: 1200px) {
+    .faq-layout {
+        gap: 140px;
+    }
+}
+
+/* Reduced motion */
+
+@media (prefers-reduced-motion: reduce) {
+    .faq-toggle {
+        transition: none;
+    }
+}

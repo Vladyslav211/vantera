@@ -1,0 +1,134 @@
+
+/* =========================
+   TESTIMONIALS
+========================= */
+
+.testimonials {
+    position: relative;
+    padding-block: 72px;
+}
+
+/* Section heading */
+
+.testimonials .section-heading {
+    margin-bottom: 40px;
+}
+
+.testimonials .section-heading-content {
+    max-width: 680px;
+}
+
+.testimonials .section-eyebrow {
+    margin-bottom: 16px;
+}
+
+.testimonials .section-title {
+    margin-bottom: 20px;
+}
+
+.testimonials .section-description {
+    max-width: 560px;
+}
+
+/* Content */
+
+.testimonials-content {
+    max-width: 900px;
+    margin-inline: auto;
+}
+
+.testimonial-placeholder {
+    position: relative;
+
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+
+    padding: 32px 24px;
+
+    background: rgba(15, 30, 50, 0.42);
+    border: 1px solid rgba(148, 163, 184, 0.14);
+    border-radius: 20px;
+}
+
+/* Quote mark */
+
+.testimonial-mark {
+    margin-bottom: 20px;
+
+    color: #60a5fa;
+    font-family: Georgia, serif;
+    font-size: 64px;
+    font-weight: 400;
+    line-height: 0.7;
+}
+
+/* Placeholder text */
+
+.testimonial-placeholder p {
+    max-width: 640px;
+
+    color: #cbd5e1;
+    font-size: 18px;
+    font-weight: 400;
+    line-height: 1.7;
+}
+
+/* Caption */
+
+.testimonial-caption {
+    margin-top: 24px;
+    padding-top: 18px;
+
+    color: #64748b;
+    font-size: 12px;
+    letter-spacing: 0.04em;
+
+    border-top: 1px solid rgba(148, 163, 184, 0.14);
+    width: 100%;
+}
+
+/* Tablet */
+
+@media (min-width: 600px) {
+    .testimonials {
+        padding-block: 88px;
+    }
+
+    .testimonials .section-heading {
+        margin-bottom: 48px;
+    }
+
+    .testimonial-placeholder {
+        padding: 44px 40px;
+    }
+
+    .testimonial-placeholder p {
+        font-size: 21px;
+    }
+}
+
+/* Desktop */
+
+@media (min-width: 900px) {
+    .testimonials {
+        padding-block: 112px;
+    }
+
+    .testimonial-placeholder {
+        padding: 56px 64px;
+    }
+
+    .testimonial-placeholder p {
+        font-size: 24px;
+        line-height: 1.65;
+    }
+}
+
+/* Reduced motion */
+
+@media (prefers-reduced-motion: reduce) {
+    .testimonial-placeholder {
+        transition: none;
+    }
+}
