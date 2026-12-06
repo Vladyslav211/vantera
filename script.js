@@ -6,3 +6,8 @@ menuToggle.addEventListener("click", () => {
 
     menuToggle.setAttribute("aria-expanded", isOpen);
 });
+const currentYear = document.querySelector("#currentYear");
+
+if (currentYear) {
+    currentYear.textContent = new Date().getFullYear();
+}

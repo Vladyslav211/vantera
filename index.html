@@ -168,65 +168,20 @@
             <div class="hero-orbit hero-orbit-one" aria-hidden="true"></div>
             <div class="hero-orbit hero-orbit-two" aria-hidden="true"></div>
 
-            <!-- Nestora laptop -->
-            <div class="hero-device">
+            <!-- Nestora laptop visual -->
+<div class="hero-device">
 
-                <div class="hero-device-screen">
+    <img
+        src="./illustration/laptop.svg"
+        alt="Nestora e-commerce website displayed on a laptop"
+        class="hero-device-image"
+        width="1200"
+        height="900"
+    >
 
-                    <!-- Website header -->
-                    <div class="hero-device-header">
+</div>
 
-                        <span class="hero-device-brand">
-                            NESTORA
-                        </span>
-
-                        <div class="hero-device-nav">
-                            <span>Shop</span>
-                            <span>About</span>
-                            <span>Contact</span>
-                        </div>
-
-                    </div>
-
-                    <!-- Website content -->
-                    <div class="hero-device-content">
-
-                        <div class="hero-device-copy">
-
-                            <span class="hero-device-label">
-                                CONCEPT E-COMMERCE
-                            </span>
-
-                            <h2>
-                                Light
-                                <br>
-                                That Inspires
-                            </h2>
-
-                            <p>
-                                Ambient lighting for your
-                                home, workspace and mood.
-                            </p>
-
-                            <span class="hero-device-button">
-                                Discover
-                            </span>
-
-                        </div>
-
-                        <!-- Product visual -->
-                        <div class="hero-device-art" aria-hidden="true">
-
-                            <div class="hero-light-orb"></div>
-                            <div class="hero-light-base"></div>
-
-                        </div>
-
-                    </div>
-
-                </div>
-
-            </div>
+                    
 
             <!-- Floating service cards -->
             <div class="hero-service-float hero-service-float-design">
@@ -932,113 +887,217 @@
     </section>
 
     <!-- Contact -->
-    <section class="contacts section" id="contact" aria-labelledby="contacts-title">
-        <div class="container">
+   
+<section class="contacts section" id="contact" aria-labelledby="contacts-title">
+    <div class="container">
 
-            <div class="contacts-panel">
+        <div class="contacts-panel">
 
-                <div class="contacts-content">
-                    <span class="section-eyebrow">Start a conversation</span>
+            <!-- Contact content -->
+            <div class="contacts-content">
 
-                    <h2 class="section-title" id="contacts-title">
-                        Let’s Build Something
-                        <span>Worth Remembering.</span>
-                    </h2>
+                <span class="section-eyebrow">
+                    Start a conversation
+                </span>
 
-                    <p class="section-description">
-                        Tell us a little about your project.
-                        We’ll review your requirements and respond
-                        with the next steps.
-                    </p>
+                <h2 class="section-title" id="contacts-title">
+                    Let’s Build Something
+                    <span>Worth Remembering.</span>
+                </h2>
 
-                    <div class="contacts-links">
-                        <a href="mailto:hello@vantera.studio" class="contacts-email">
-                            hello@vantera.studio
-                        </a>
+                <p class="section-description">
+                    Tell us a little about your project.
+                    We’ll review your requirements and respond
+                    with the next steps.
+                </p>
 
-                        <span class="contacts-note">
-                            Prefer email? Write to us directly.
-                        </span>
-                    </div>
+                <!-- Contact links -->
+                <div class="contacts-links">
+
+                    <a
+                        href="mailto:hello@vantera.studio"
+                        class="contacts-email"
+                    >
+                        hello@vantera.studio
+                    </a>
+
+                    <span class="contacts-note">
+                        Prefer email? Write to us directly.
+                    </span>
+
                 </div>
 
-                <form class="contact-form" id="contactForm">
-
-                    <div class="form-group">
-                        <label for="contactName">Your Name</label>
-                        <input
-                            type="text"
-                            id="contactName"
-                            name="name"
-                            placeholder="John Smith"
-                            autocomplete="name"
-                            required
-                        >
-                    </div>
-
-                    <div class="form-group">
-                        <label for="contactEmail">Email Address</label>
-                        <input
-                            type="email"
-                            id="contactEmail"
-                            name="email"
-                            placeholder="john@example.com"
-                            autocomplete="email"
-                            required
-                        >
-                    </div>
-
-                    <div class="form-group">
-                        <label for="projectType">Project Type</label>
-                        <select id="projectType" name="projectType" required>
-                            <option value="" disabled selected>Select a service</option>
-                            <option value="landing-page">Landing Page</option>
-                            <option value="business-website">Business Website</option>
-                            <option value="e-commerce">E-Commerce</option>
-                            <option value="ui-ux-design">UI/UX Design</option>
-                            <option value="digital-product">Digital Product</option>
-                            <option value="other">Other</option>
-                        </select>
-                    </div>
-
-                    <div class="form-group">
-                        <label for="projectBudget">Estimated Budget</label>
-                        <select id="projectBudget" name="budget">
-                            <option value="" selected>Choose a budget</option>
-                            <option value="under-1000">Under $1,000</option>
-                            <option value="1000-3000">$1,000 – $3,000</option>
-                            <option value="3000-5000">$3,000 – $5,000</option>
-                            <option value="5000-plus">$5,000+</option>
-                            <option value="not-sure">Not sure yet</option>
-                        </select>
-                    </div>
-
-                    <div class="form-group">
-                        <label for="projectDetails">Tell Us About Your Project</label>
-                        <textarea
-                            id="projectDetails"
-                            name="details"
-                            rows="5"
-                            placeholder="What are you looking to create?"
-                            required
-                        ></textarea>
-                    </div>
-
-                    <button type="submit" class="button button-primary contact-submit">
-                        Send Project Inquiry
-                        <span aria-hidden="true">↗</span>
-                    </button>
-
-                    <p class="form-note">
-                        Your information will only be used
-                        to respond to your project inquiry.
-                    </p>
-
-                </form>
-
             </div>
+
+            <!-- Contact form -->
+            <form
+                class="contact-form"
+                id="contactForm"
+                action="https://formspree.io/f/xjyrvpnp"
+                method="POST"
+            >
+
+                <!-- Email subject -->
+                <input
+                    type="hidden"
+                    name="_subject"
+                    value="New Project Inquiry — VANTERA"
+                >
+
+                <!-- Name -->
+                <div class="form-group">
+
+                    <label for="contactName">
+                        Your Name
+                    </label>
+
+                    <input
+                        type="text"
+                        id="contactName"
+                        name="name"
+                        placeholder="John Smith"
+                        autocomplete="name"
+                        required
+                    >
+
+                </div>
+
+                <!-- Email -->
+                <div class="form-group">
+
+                    <label for="contactEmail">
+                        Email Address
+                    </label>
+
+                    <input
+                        type="email"
+                        id="contactEmail"
+                        name="email"
+                        placeholder="john@example.com"
+                        autocomplete="email"
+                        required
+                    >
+
+                </div>
+
+                <!-- Project type -->
+                <div class="form-group">
+
+                    <label for="projectType">
+                        Project Type
+                    </label>
+
+                    <select
+                        id="projectType"
+                        name="projectType"
+                        required
+                    >
+                        <option value="" disabled selected>
+                            Select a service
+                        </option>
+
+                        <option value="Landing Page">
+                            Landing Page
+                        </option>
+
+                        <option value="Business Website">
+                            Business Website
+                        </option>
+
+                        <option value="E-Commerce">
+                            E-Commerce
+                        </option>
+
+                        <option value="UI/UX Design">
+                            UI/UX Design
+                        </option>
+
+                        <option value="Digital Product">
+                            Digital Product
+                        </option>
+
+                        <option value="Other">
+                            Other
+                        </option>
+                    </select>
+
+                </div>
+
+                <!-- Project budget -->
+                <div class="form-group">
+
+                    <label for="projectBudget">
+                        Estimated Budget
+                    </label>
+
+                    <select
+                        id="projectBudget"
+                        name="budget"
+                    >
+                        <option value="" selected>
+                            Choose a budget
+                        </option>
+
+                        <option value="Under $1,000">
+                            Under $1,000
+                        </option>
+
+                        <option value="$1,000 – $3,000">
+                            $1,000 – $3,000
+                        </option>
+
+                        <option value="$3,000 – $5,000">
+                            $3,000 – $5,000
+                        </option>
+
+                        <option value="$5,000+">
+                            $5,000+
+                        </option>
+
+                        <option value="Not sure yet">
+                            Not sure yet
+                        </option>
+                    </select>
+
+                </div>
+
+                <!-- Project details -->
+                <div class="form-group">
+
+                    <label for="projectDetails">
+                        Tell Us About Your Project
+                    </label>
+
+                    <textarea
+                        id="projectDetails"
+                        name="details"
+                        rows="5"
+                        placeholder="What are you looking to create?"
+                        required
+                    ></textarea>
+
+                </div>
+
+                <!-- Submit button -->
+                <button
+                    type="submit"
+                    class="button button-primary contact-submit"
+                >
+                    Send Project Inquiry
+                    <span aria-hidden="true">↗</span>
+                </button>
+
+                <p class="form-note">
+                    Your information will only be used
+                    to respond to your project inquiry.
+                </p>
+
+            </form>
+
         </div>
-    </section>
+
+    </div>
+</section>
 
     <!-- Footer -->
     <footer class="footer">
