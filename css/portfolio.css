@@ -3,10 +3,10 @@
    PORTFOLIO SECTION
 ======================================== */
 
-.portfolio.section {
+.portfolio {
     position: relative;
-    padding: 64px 0;
-    border-bottom: 1px solid rgba(148, 163, 184, 0.12);
+    isolation: isolate;
+    overflow: hidden;
 }
 
 
@@ -18,21 +18,22 @@
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-    gap: 20px;
-
-    margin-bottom: 32px;
+    gap: 24px;
+    margin-bottom: 42px;
 }
 
 .portfolio .section-heading-content {
-    max-width: 520px;
+    width: 100%;
+    max-width: 700px;
 }
 
 .portfolio .section-eyebrow {
-    display: inline-flex;
+  display: inline-flex;
     align-items: center;
     gap: 10px;
 
     margin-bottom: 16px;
+    margin-top: 40px;
 
     color: #38bdf8;
     font-size: 11px;
@@ -40,9 +41,8 @@
     letter-spacing: 0.12em;
     text-transform: uppercase;
 }
-
-.portfolio .section-eyebrow::before {
-    content: "";
+.portfolio .section-eyebrow:before{
+     content: "";
 
     width: 20px;
     height: 1px;
@@ -51,58 +51,79 @@
     box-shadow: 0 0 8px rgba(56, 189, 248, 0.5);
 }
 
+/* Portfolio title */
+
 .portfolio .section-title {
-    margin: 0 0 18px;
+    max-width: 700px;
+    margin: 0;
 
     color: #f1f5f9;
-    font-size: clamp(32px, 8vw, 46px);
-    font-weight: 600;
+
+    font-size: clamp(36px, 5vw, 56px);
+    font-weight: 700;
     line-height: 1.08;
     letter-spacing: -0.045em;
 }
 
 .portfolio .section-title span {
     display: block;
-    color: #93c5fd;
+
+    background: linear-gradient(
+        90deg,
+        #93c5fd 0%,
+        #60a5fa 100%
+    );
+
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
 }
 
 .portfolio .section-description {
-    max-width: 440px;
-    margin: 0;
-
-    color: #94a3b8;
-    font-size: 15px;
-    line-height: 1.65;
+    max-width: 540px;
+    margin-top: 20px;
 }
+
+
+/* ========================================
+   SECTION LINK
+======================================== */
 
 .portfolio .text-link {
     display: inline-flex;
     align-items: center;
     gap: 10px;
 
-    padding-bottom: 5px;
-
-    border-bottom: 1px solid rgba(96, 165, 250, 0.45);
-
-    color: #dbeafe;
-    font-size: 13px;
-    font-weight: 500;
+    color: var(--color-text);
+    font-size: 14px;
+    font-weight: 600;
     text-decoration: none;
 
-    transition:
-        color 0.25s ease,
-        border-color 0.25s ease;
+    transition: color 0.3s ease;
+}
+
+.portfolio .text-link span {
+    color: var(--color-accent);
+    transition: transform 0.3s ease;
+}
+
+.portfolio .text-link:hover {
+    color: var(--color-accent);
+}
+
+.portfolio .text-link:hover span {
+    transform: translate(4px, -4px);
 }
 
 
 /* ========================================
-   PROJECT GRID
+   PORTFOLIO GRID
 ======================================== */
 
 .portfolio-grid {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
-    gap: 18px;
+    gap: 22px;
 }
 
 
@@ -111,36 +132,38 @@
 ======================================== */
 
 .project-card {
-    min-width: 0;
-}
-
-.project-link {
     display: flex;
     flex-direction: column;
 
-    height: 100%;
+    min-width: 0;
     overflow: hidden;
 
-    border: 1px solid rgba(147, 197, 253, 0.28);
-    border-radius: 20px;
+    border: 1px solid rgba(96, 165, 250, 0.20);
+    border-radius: 22px;
 
     background: linear-gradient(
         145deg,
-        rgba(22, 43, 70, 0.92),
-        rgba(8, 21, 39, 0.98)
+        rgba(22, 43, 70, 0.88),
+        rgba(10, 26, 46, 0.96)
     );
 
     box-shadow:
-        0 14px 35px rgba(0, 0, 0, 0.18),
-        inset 0 1px 0 rgba(255, 255, 255, 0.08);
-
-    color: inherit;
-    text-decoration: none;
+        inset 0 1px 0 rgba(255, 255, 255, 0.025);
 
     transition:
-        transform 0.3s ease,
-        border-color 0.3s ease,
-        box-shadow 0.3s ease;
+        border-color 0.35s ease,
+        transform 0.35s ease,
+        box-shadow 0.35s ease;
+}
+
+.project-card:hover {
+    border-color: rgba(96, 165, 250, 0.45);
+
+    transform: translateY(-4px);
+
+    box-shadow:
+        0 16px 38px rgba(0, 0, 0, 0.18),
+        inset 0 1px 0 rgba(255, 255, 255, 0.04);
 }
 
 
@@ -150,239 +173,59 @@
 
 .project-visual {
     position: relative;
-    isolation: isolate;
-
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    min-height: 240px;
     overflow: hidden;
 
-    background: #0b1b31;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+
+    background: #102139;
+}
+
+.project-image {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+    object-position: top center;
+
+    transition: transform 0.65s ease;
+}
+
+.project-card:hover .project-image {
+    transform: scale(1.035);
 }
 
 
-/* Concept label */
+/* ========================================
+   PROJECT LABEL
+======================================== */
 
 .project-concept-label {
     position: absolute;
-    z-index: 4;
-    top: 14px;
-    left: 14px;
+    top: 16px;
+    left: 16px;
+    z-index: 2;
 
-    padding: 7px 10px;
+    display: inline-flex;
+    align-items: center;
 
-    border: 1px solid rgba(147, 197, 253, 0.25);
-    border-radius: 100px;
+    padding: 8px 12px;
 
-    background: rgba(8, 20, 38, 0.68);
+    border: 1px solid rgba(147, 197, 253, 0.22);
+    border-radius: 30px;
+
+    background: rgba(9, 25, 45, 0.82);
+
     color: #bfdbfe;
-
-    font-size: 9px;
+    font-size: 10px;
     font-weight: 600;
-    letter-spacing: 0.04em;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
 
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
-}
-
-
-/* Project wordmark */
-
-.project-art-wordmark {
-    position: absolute;
-    z-index: 3;
-    left: 20px;
-    bottom: 20px;
-
-    color: rgba(241, 245, 249, 0.92);
-
-    font-size: 18px;
-    font-weight: 700;
-    letter-spacing: 0.08em;
-}
-
-
-/* ========================================
-   NESTORA VISUAL
-======================================== */
-
-.project-visual-nestora {
-    background:
-        radial-gradient(
-            ellipse at 70% 45%,
-            rgba(124, 58, 237, 0.3),
-            transparent 34%
-        ),
-        radial-gradient(
-            ellipse at 40% 60%,
-            rgba(37, 99, 235, 0.35),
-            transparent 55%
-        ),
-        linear-gradient(
-            145deg,
-            #10294b,
-            #071326 75%
-        );
-}
-
-.project-art-orb {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-
-    width: 118px;
-    aspect-ratio: 1;
-
-    border: 1px solid rgba(191, 219, 254, 0.5);
-    border-radius: 50%;
-
-    background: radial-gradient(
-        circle at 35% 25%,
-        #e0f2fe 0%,
-        #93c5fd 10%,
-        #3b82f6 32%,
-        #4338ca 62%,
-        #1e1b4b 100%
-    );
-
-    box-shadow:
-        0 0 24px rgba(59, 130, 246, 0.6),
-        0 0 60px rgba(124, 58, 237, 0.35),
-        inset -12px -14px 28px rgba(15, 23, 42, 0.5),
-        inset 8px 8px 20px rgba(255, 255, 255, 0.24);
-
-    transform: translate(-50%, -50%);
-}
-
-.project-art-base {
-    position: absolute;
-    left: 50%;
-    bottom: 22%;
-
-    width: 190px;
-    height: 22px;
-
-    border-radius: 50%;
-
-    background: rgba(59, 130, 246, 0.75);
-    filter: blur(22px);
-
-    transform: translateX(-50%);
-}
-
-
-/* ========================================
-   CLIMAT-PROFI VISUAL
-======================================== */
-
-.project-visual-climat {
-    background:
-        radial-gradient(
-            ellipse at 65% 35%,
-            rgba(96, 165, 250, 0.28),
-            transparent 45%
-        ),
-        linear-gradient(
-            145deg,
-            #1b3857,
-            #0a1729 75%
-        );
-}
-
-.project-climat-shape {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-
-    width: 150px;
-    height: 76px;
-
-    border: 1px solid rgba(191, 219, 254, 0.55);
-    border-radius: 12px;
-
-    background: linear-gradient(
-        145deg,
-        #dbeafe,
-        #64748b 38%,
-        #263b55 75%
-    );
-
-    box-shadow:
-        0 18px 35px rgba(0, 0, 0, 0.4),
-        0 0 28px rgba(96, 165, 250, 0.18);
-
-    transform: translate(-50%, -50%) rotate(-12deg);
-}
-
-.project-climat-shape::before {
-    content: "";
-
-    position: absolute;
-    inset: 12px 10px;
-
-    border: 1px solid rgba(15, 23, 42, 0.45);
-    border-radius: 5px;
-
-    background: repeating-linear-gradient(
-        to bottom,
-        rgba(15, 23, 42, 0.7) 0 2px,
-        transparent 2px 5px
-    );
-}
-
-
-/* ========================================
-   LUXORA VISUAL
-======================================== */
-
-.project-visual-luxora {
-    background:
-        radial-gradient(
-            ellipse at 70% 35%,
-            rgba(245, 158, 11, 0.18),
-            transparent 45%
-        ),
-        linear-gradient(
-            145deg,
-            #24354b,
-            #0a1728 75%
-        );
-}
-
-.project-luxora-building {
-    position: absolute;
-    right: 18%;
-    bottom: 20%;
-
-    width: 110px;
-    height: 130px;
-
-    border: 1px solid rgba(203, 213, 225, 0.4);
-
-    background:
-        linear-gradient(
-            90deg,
-            transparent 0 15%,
-            rgba(251, 191, 36, 0.75) 15% 19%,
-            transparent 19% 43%,
-            rgba(251, 191, 36, 0.6) 43% 47%,
-            transparent 47% 72%,
-            rgba(251, 191, 36, 0.7) 72% 76%,
-            transparent 76%
-        ),
-        linear-gradient(
-            145deg,
-            #64748b,
-            #1e293b 70%
-        );
-
-    box-shadow:
-        18px 18px 40px rgba(0, 0, 0, 0.45),
-        0 0 25px rgba(245, 158, 11, 0.12);
-
-    transform: skewY(-8deg);
 }
 
 
@@ -394,50 +237,47 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 16px;
+    gap: 14px;
 
-    padding: 18px 18px 20px;
+    min-height: 104px;
+    padding: 20px;
 }
 
 .project-info h3 {
-    margin: 0 0 7px;
+    margin: 0 0 8px;
 
-    color: #f1f5f9;
-    font-size: 18px;
-    font-weight: 600;
-    letter-spacing: -0.025em;
+    color: var(--color-text);
+    font-size: 21px;
+    font-weight: 700;
+    letter-spacing: -0.035em;
 }
 
 .project-info p {
     margin: 0;
 
-    color: #94a3b8;
-    font-size: 11px;
-    line-height: 1.45;
+    color: var(--color-text-muted);
+    font-size: 12px;
+    line-height: 1.6;
 }
 
-.project-arrow {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
+.project-category {
     flex-shrink: 0;
 
-    width: 36px;
-    height: 36px;
+    color: #60a5fa;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+}
 
-    border: 1px solid rgba(147, 197, 253, 0.4);
-    border-radius: 10px;
 
-    background: rgba(15, 35, 62, 0.8);
-    color: #dbeafe;
+/* ========================================
+   PROJECT BACKGROUNDS
+======================================== */
 
-    font-size: 18px;
-
-    transition:
-        transform 0.25s ease,
-        background 0.25s ease,
-        border-color 0.25s ease;
+.project-visual-nestora,
+.project-visual-climat,
+.project-visual-void {
+    background: #102139;
 }
 
 
@@ -445,11 +285,7 @@
    TABLET
 ======================================== */
 
-@media (min-width: 600px) {
-
-    .portfolio.section {
-        padding: 76px 0;
-    }
+@media (min-width: 768px) {
 
     .portfolio .section-heading {
         flex-direction: row;
@@ -457,28 +293,20 @@
         justify-content: space-between;
         gap: 32px;
 
-        margin-bottom: 36px;
+        margin-bottom: 50px;
     }
 
-    .portfolio .section-title {
-        font-size: clamp(38px, 5vw, 52px);
+    .portfolio .section-heading-content {
+        flex: 1;
     }
 
     .portfolio-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 18px;
+        gap: 24px;
     }
 
-    .project-card-large {
-        grid-column: span 2;
-    }
-
-    .project-visual {
-        min-height: 280px;
-    }
-
-    .project-card-large .project-visual {
-        min-height: 340px;
+    .project-info {
+        padding: 22px;
     }
 }
 
@@ -487,36 +315,36 @@
    DESKTOP
 ======================================== */
 
-@media (min-width: 900px) {
+@media (min-width: 1100px) {
 
-    .portfolio.section {
-        padding: 88px 0;
+    .portfolio .section-heading {
+        margin-bottom: 56px;
+    }
+
+    .portfolio .section-title {
+        font-size: clamp(48px, 4vw, 56px);
     }
 
     .portfolio-grid {
-        grid-template-columns: 1.15fr 1fr 1fr;
-        gap: 18px;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 22px;
     }
 
-    .project-card-large {
-        grid-column: auto;
+    .project-card {
+        border-radius: 22px;
     }
 
-    .project-visual,
-    .project-card-large .project-visual {
-        min-height: 300px;
-    }
-
-    .project-card-large .project-art-orb {
-        width: 145px;
+    .project-visual {
+        aspect-ratio: 4 / 3;
     }
 
     .project-info {
-        padding: 20px;
+        min-height: 108px;
+        padding: 22px;
     }
 
     .project-info h3 {
-        font-size: 19px;
+        font-size: 21px;
     }
 
     .project-info p {
@@ -526,94 +354,17 @@
 
 
 /* ========================================
-   WIDE DESKTOP
+   LARGE DESKTOP
 ======================================== */
 
-@media (min-width: 1200px) {
-
-    .portfolio.section {
-        padding: 72px 0 84px;
-    }
-
-    .portfolio .container {
-        display: grid;
-        grid-template-columns: 230px minmax(0, 1fr);
-        align-items: start;
-        gap: 40px;
-    }
-
-    .portfolio .section-heading {
-        display: flex;
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 22px;
-
-        margin: 0;
-    }
-
-    .portfolio .section-heading-content {
-        max-width: 100%;
-    }
-
-    .portfolio .section-title {
-        font-size: 34px;
-    }
-
-    .portfolio .section-description {
-        font-size: 14px;
-    }
+@media (min-width: 1440px) {
 
     .portfolio-grid {
-        grid-template-columns: 1.15fr 1fr 1fr;
-        gap: 14px;
-    }
-
-    .project-visual,
-    .project-card-large .project-visual {
-        min-height: 260px;
+        gap: 26px;
     }
 
     .project-info {
-        padding: 16px;
-    }
-
-    .project-info h3 {
-        font-size: 17px;
-    }
-
-    .project-info p {
-        font-size: 10px;
-    }
-}
-
-
-/* ========================================
-   HOVER
-======================================== */
-
-@media (hover: hover) {
-
-    .project-link:hover {
-        transform: translateY(-5px);
-
-        border-color: rgba(96, 165, 250, 0.7);
-
-        box-shadow:
-            0 20px 42px rgba(0, 0, 0, 0.28),
-            0 0 26px rgba(37, 99, 235, 0.15),
-            inset 0 1px 0 rgba(255, 255, 255, 0.12);
-    }
-
-    .project-link:hover .project-arrow {
-        transform: translate(2px, -2px);
-
-        border-color: #93c5fd;
-        background: rgba(37, 99, 235, 0.5);
-    }
-
-    .portfolio .text-link:hover {
-        color: #60a5fa;
-        border-color: #60a5fa;
+        padding: 24px;
     }
 }
 
@@ -624,9 +375,18 @@
 
 @media (prefers-reduced-motion: reduce) {
 
-    .project-link,
-    .project-arrow,
-    .portfolio .text-link {
+    .project-card,
+    .project-image,
+    .portfolio .text-link,
+    .portfolio .text-link span {
         transition: none;
+    }
+
+    .project-card:hover {
+        transform: none;
+    }
+
+    .project-card:hover .project-image {
+        transform: none;
     }
 }
